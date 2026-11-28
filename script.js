@@ -161,12 +161,14 @@
   const lbClose = $("#lightboxClose");
   let lastFocused = null;
 
-  function openLightbox(id, title) {
+  function openLightbox(id, title, provider) {
     if (!lightbox || !id) return;
     lastFocused = document.activeElement;
+    const src = provider === "youtube"
+      ? "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+      : "https://player.vimeo.com/video/" + encodeURIComponent(id) + "?autoplay=1&color=e8ff3a&title=0&byline=0&portrait=0";
     lbFrame.innerHTML =
-      '<iframe src="https://player.vimeo.com/video/' + encodeURIComponent(id) +
-      '?autoplay=1&color=e8ff3a&title=0&byline=0&portrait=0" ' +
+      '<iframe src="' + src + '" ' +
       'allow="autoplay; fullscreen; picture-in-picture" allowfullscreen ' +
       'title="' + (title ? title.replace(/"/g, "&quot;") : "Video") + '"></iframe>';
     lbCap.textContent = title || "";
@@ -184,18 +186,19 @@
     if (lastFocused) lastFocused.focus();
   }
 
-  // Tiles (and any element carrying data-vimeo) open the lightbox
-  $$("[data-vimeo]").forEach((el) => {
-    const id = el.dataset.vimeo;
+  // Tiles (and any element carrying data-vimeo or data-youtube) open the lightbox
+  $$("[data-vimeo], [data-youtube]").forEach((el) => {
+    const provider = el.dataset.youtube ? "youtube" : "vimeo";
+    const id = el.dataset.youtube || el.dataset.vimeo;
     const title = el.dataset.title || el.querySelector(".tile__title")?.textContent || "";
     if (el.matches(".tile")) {
       el.setAttribute("role", "button");
       el.setAttribute("tabindex", "0");
       el.setAttribute("aria-label", "Play " + title);
     }
-    el.addEventListener("click", (e) => { e.preventDefault(); openLightbox(id, title); });
+    el.addEventListener("click", (e) => { e.preventDefault(); openLightbox(id, title, provider); });
     el.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(id, title); }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(id, title, provider); }
     });
   });
 
