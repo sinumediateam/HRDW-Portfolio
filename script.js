@@ -166,7 +166,7 @@
     lastFocused = document.activeElement;
     const src = provider === "youtube"
       ? "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0&modestbranding=1&playsinline=1"
-      : "https://player.vimeo.com/video/" + encodeURIComponent(id) + "?autoplay=1&color=e8ff3a&title=0&byline=0&portrait=0";
+      : "https://player.vimeo.com/video/" + encodeURIComponent(id) + "?autoplay=1&color=11f4fc&title=0&byline=0&portrait=0";
     lbFrame.innerHTML =
       '<iframe src="' + src + '" ' +
       'allow="autoplay; fullscreen; picture-in-picture" allowfullscreen ' +
