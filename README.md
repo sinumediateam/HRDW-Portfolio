@@ -14,7 +14,6 @@ HRDW-Portfolio/
 ├── netlify.toml       # Netlify hosting config (caching + headers)
 ├── assets/
 │   ├── hrdw-logo-white.png / hrdw-logo-black.png
-│   ├── headshot-blossom.png   (hero background + About portrait)
 │   └── thumbs/                (Vimeo thumbnails for the work grid)
 └── README.md
 ```

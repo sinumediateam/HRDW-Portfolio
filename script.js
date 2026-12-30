@@ -92,15 +92,6 @@
     lastY = y;
   }, { passive: true });
 
-  /* ---------- Hero blossom parallax ---------- */
-  const blossom = $(".hero__blossom");
-  if (blossom && !reduceMotion) {
-    addEventListener("scroll", () => {
-      const y = scrollY;
-      if (y < innerHeight) blossom.style.transform = `scale(1.08) translateY(${y * 0.18}px)`;
-    }, { passive: true });
-  }
-
   /* ---------- Role rotator ---------- */
   const rotator = $("#roleRotator");
   if (rotator) {
